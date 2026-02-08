@@ -1,0 +1,101 @@
+package com.alexsandro.cr.service;
+
+import com.alexsandro.cr.repository.UsuarioRepository;
+import com.alexsandro.cr.DTO.requisicao.LoginDTO;
+import com.alexsandro.cr.DTO.requisicao.UsuarioDTO;
+import com.alexsandro.cr.DTO.resposta.UsuarioRespostaDTO;
+import com.alexsandro.cr.entity.Usuario;
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
+public class UsuarioService {
+
+    private final UsuarioRepository usuarioRepository;
+    private final BCryptPasswordEncoder passwordEncoder;
+
+    public UsuarioService(UsuarioRepository usuarioRepository, BCryptPasswordEncoder passwordEncoder) {
+        this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    public UsuarioRespostaDTO autenticar(LoginDTO loginDTO) {
+        Usuario usuario = usuarioRepository.findByNome_usuario(loginDTO.getUsuario());
+
+        String senhaCriptografada = passwordEncoder.encode(loginDTO.getSenha());
+
+        if (usuario == null) {
+            throw new RuntimeException("Usuário não encontrado");
+        }
+
+        if (!usuario.getSenha_usuario().equals(senhaCriptografada)) {
+            throw new RuntimeException("Senha inválida");
+        }
+
+        UsuarioRespostaDTO dto = new UsuarioRespostaDTO();
+
+        dto.setId_usuario(usuario.getId_usuario());
+        dto.setNome_usuario(usuario.getNome_usuario());
+        dto.setTipo_usuario(usuario.getTipo_usuario());
+
+        return dto;
+    }
+
+    public void salvar(UsuarioDTO dto) {
+        Usuario usuario = new Usuario();
+
+        usuario.setNome_usuario(dto.getNome_usuario());
+
+        String senhaCriptografada = passwordEncoder.encode(dto.getSenha_usuario());
+        usuario.setSenha_usuario(senhaCriptografada);
+        usuario.setTipo_usuario(dto.getTipo_usuario());
+
+        usuarioRepository.save(usuario);
+    }
+
+    public void editar(Long idUsuario, UsuarioDTO dto) {
+        Usuario usuario = usuarioRepository.findById(idUsuario).get();
+
+        if (usuario == null) {
+            throw new RuntimeException("Usuário não encontrado");
+        }
+
+        String senhaCriptografada = passwordEncoder.encode(dto.getSenha_usuario());
+
+        usuario.setNome_usuario(dto.getNome_usuario());
+        usuario.setSenha_usuario(senhaCriptografada);
+        usuario.setTipo_usuario(dto.getTipo_usuario());
+
+        usuarioRepository.save(usuario);
+    }
+
+    public List<UsuarioRespostaDTO> listarTodosFormatado() {
+        List<Usuario> usuarios = usuarioRepository.findAll();
+        List<UsuarioRespostaDTO> usuariosResposta = new ArrayList<>();
+
+        for (Usuario usuario : usuarios) {
+            UsuarioRespostaDTO dto = new UsuarioRespostaDTO();
+
+            dto.setId_usuario(usuario.getId_usuario());
+            dto.setNome_usuario(usuario.getNome_usuario());
+            dto.setTipo_usuario(usuario.getTipo_usuario());
+
+            usuariosResposta.add(dto);
+        }
+
+        return usuariosResposta;
+    }
+
+    public UsuarioRespostaDTO buscarPorId(long id) {
+        Usuario usuario = usuarioRepository.findById(id).get();
+
+        UsuarioRespostaDTO dto = new UsuarioRespostaDTO();
+        dto.setId_usuario(usuario.getId_usuario());
+        dto.setNome_usuario(usuario.getNome_usuario());
+        dto.setTipo_usuario(usuario.getTipo_usuario());
+
+        return dto;
+    }
+
+}
