@@ -1,0 +1,21 @@
+package com.alexsandro.cr.repository;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+import com.alexsandro.cr.entity.Empresa;
+import com.alexsandro.cr.entity.Usuario;
+
+public interface EmpresaRepository extends JpaRepository<Empresa, Long> {
+
+    @Query("SELECT e FROM Empresa e JOIN e.socio s JOIN FETCH e.usuario WHERE 1=1 AND s.cpfcnpj_socio = :valor AND e.usuario.id = :usuarioId")
+    List<Empresa> listarPorSocio(String valor, Usuario usuario);
+
+    @Query("SELECT e FROM Empresa e JOIN e.socio s JOIN FETCH e.usuario WHERE 1=1 AND e.cnpj_empresa = :valor AND e.usuario.id = :usuarioId")
+    List<Empresa> listarPorCnpj(String valor, Usuario usuario);
+
+    @Query("SELECT e FROM Empresa e JOIN e.socio s JOIN FETCH e.usuario WHERE 1=1 AND e.conta = :valor AND e.usuario.id = :usuarioId")
+    List<Empresa> listarPorConta(String valor, Usuario usuario);
+}
