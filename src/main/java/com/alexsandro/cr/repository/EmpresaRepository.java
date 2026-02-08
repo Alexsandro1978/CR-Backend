@@ -4,10 +4,12 @@ import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
 
 import com.alexsandro.cr.entity.Empresa;
 import com.alexsandro.cr.entity.Usuario;
 
+@Repository
 public interface EmpresaRepository extends JpaRepository<Empresa, Long> {
 
     @Query("SELECT e FROM Empresa e JOIN e.socio s JOIN FETCH e.usuario WHERE 1=1 AND s.cpfcnpj_socio = :valor AND e.usuario.id = :usuarioId")
