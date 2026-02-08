@@ -9,7 +9,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.stereotype.Service;
 
+@Service
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
@@ -72,6 +74,11 @@ public class UsuarioService {
 
     public List<UsuarioRespostaDTO> listarTodosFormatado() {
         List<Usuario> usuarios = usuarioRepository.findAll();
+
+        if (usuarios.isEmpty()) {
+            throw new RuntimeException("Não foi possível listar: Usuários não encontrados.");
+        }
+
         List<UsuarioRespostaDTO> usuariosResposta = new ArrayList<>();
 
         for (Usuario usuario : usuarios) {
@@ -90,7 +97,12 @@ public class UsuarioService {
     public UsuarioRespostaDTO buscarPorId(long id) {
         Usuario usuario = usuarioRepository.findById(id).get();
 
+        if (usuario == null) {
+            throw new RuntimeException("Usuário não encontrado");
+        }
+
         UsuarioRespostaDTO dto = new UsuarioRespostaDTO();
+
         dto.setId_usuario(usuario.getId_usuario());
         dto.setNome_usuario(usuario.getNome_usuario());
         dto.setTipo_usuario(usuario.getTipo_usuario());

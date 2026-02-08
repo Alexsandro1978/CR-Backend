@@ -6,6 +6,9 @@ import com.alexsandro.cr.repository.ProdutosServicosRepository;
 
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
+@Service
 public class ProdutoService {
 
     private final ProdutosServicosRepository produtosRepository;
@@ -23,8 +26,12 @@ public class ProdutoService {
 
     public void editar(Long id, ProdutoDTO dto) {
         ProdutosServicos produtoEditar = buscarPorId(id);
-        produtoEditar.setProduto_servico(dto.getProduto());
 
+        if (produtoEditar == null) {
+            throw new RuntimeException("Não foi possível editar: Produto não encontrado.");
+        }
+
+        produtoEditar.setProduto_servico(dto.getProduto());
         produtosRepository.save(produtoEditar);
     }
 
@@ -34,7 +41,7 @@ public class ProdutoService {
         if (produto != null) {
             produtosRepository.delete(produto);
         } else {
-            System.out.println("Não foi possível excluir: Produto não encontrado.");
+            throw new RuntimeException("Não foi possível excluir: Produto não encontrado.");
         }
     }
 
