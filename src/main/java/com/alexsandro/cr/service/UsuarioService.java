@@ -44,7 +44,7 @@ public class UsuarioService {
         return dto;
     }
 
-    public void salvar(UsuarioDTO dto) {
+    public UsuarioRespostaDTO salvar(UsuarioDTO dto) {
         Usuario usuario = new Usuario();
 
         usuario.setNome_usuario(dto.getNome_usuario());
@@ -54,9 +54,17 @@ public class UsuarioService {
         usuario.setTipo_usuario(dto.getTipo_usuario());
 
         usuarioRepository.save(usuario);
+
+        UsuarioRespostaDTO dtoResposta = new UsuarioRespostaDTO();
+
+        dtoResposta.setId_usuario(usuario.getId_usuario());
+        dtoResposta.setNome_usuario(usuario.getNome_usuario());
+        dtoResposta.setTipo_usuario(usuario.getTipo_usuario());
+
+        return dtoResposta;
     }
 
-    public void editar(Long idUsuario, UsuarioDTO dto) {
+    public UsuarioRespostaDTO editar(Long idUsuario, UsuarioDTO dto) {
         Usuario usuario = usuarioRepository.findById(idUsuario).get();
 
         if (usuario == null) {
@@ -70,6 +78,14 @@ public class UsuarioService {
         usuario.setTipo_usuario(dto.getTipo_usuario());
 
         usuarioRepository.save(usuario);
+
+        UsuarioRespostaDTO dtoResposta = new UsuarioRespostaDTO();
+
+        dtoResposta.setId_usuario(usuario.getId_usuario());
+        dtoResposta.setNome_usuario(usuario.getNome_usuario());
+        dtoResposta.setTipo_usuario(usuario.getTipo_usuario());
+
+        return dtoResposta;
     }
 
     public List<UsuarioRespostaDTO> listarTodosFormatado() {

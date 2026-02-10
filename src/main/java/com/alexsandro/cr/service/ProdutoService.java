@@ -1,9 +1,11 @@
 package com.alexsandro.cr.service;
 
 import com.alexsandro.cr.DTO.requisicao.ProdutoDTO;
+import com.alexsandro.cr.DTO.resposta.ProdutoRespostaDTO;
 import com.alexsandro.cr.entity.ProdutosServicos;
 import com.alexsandro.cr.repository.ProdutosServicosRepository;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -17,14 +19,21 @@ public class ProdutoService {
         this.produtosRepository = produtosRepository;
     }
 
-    public void salvar(ProdutoDTO dto) {
+    public ProdutoRespostaDTO salvar(ProdutoDTO dto) {
 
         ProdutosServicos produto = new ProdutosServicos(
                 dto.getProduto());
         produtosRepository.save(produto);
+
+        ProdutoRespostaDTO dtoResposta = new ProdutoRespostaDTO();
+
+        dtoResposta.setId(produto.getId_produtos_servicos());
+        dtoResposta.setProduto(produto.getProduto_servico());
+
+        return dtoResposta;
     }
 
-    public void editar(Long id, ProdutoDTO dto) {
+    public ProdutoRespostaDTO editar(Long id, ProdutoDTO dto) {
         ProdutosServicos produtoEditar = buscarPorId(id);
 
         if (produtoEditar == null) {
@@ -33,6 +42,13 @@ public class ProdutoService {
 
         produtoEditar.setProduto_servico(dto.getProduto());
         produtosRepository.save(produtoEditar);
+
+        ProdutoRespostaDTO dtoResposta = new ProdutoRespostaDTO();
+
+        dtoResposta.setId(produtoEditar.getId_produtos_servicos());
+        dtoResposta.setProduto(produtoEditar.getProduto_servico());
+
+        return dtoResposta;
     }
 
     public void excluir(long id) {
@@ -49,7 +65,20 @@ public class ProdutoService {
         return produtosRepository.findById(id).get();
     }
 
-    public List<ProdutosServicos> listarTudo() {
-        return produtosRepository.findAll();
+    public List<ProdutoRespostaDTO> listarTodos() {
+        List<ProdutosServicos> produtos = produtosRepository.findAll();
+
+        List<ProdutoRespostaDTO> produtosResposta = new ArrayList<>();
+
+        for (ProdutosServicos produto : produtos) {
+            ProdutoRespostaDTO dto = new ProdutoRespostaDTO();
+
+            dto.setId(produto.getId_produtos_servicos());
+            dto.setProduto(produto.getProduto_servico());
+
+            produtosResposta.add(dto);
+        }
+
+        return produtosResposta;
     }
 }

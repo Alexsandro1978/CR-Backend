@@ -39,7 +39,7 @@ public class RelacionamentoService {
         this.investimentoRepository = investimentoRepository;
     }
 
-    public void cadastrarRelacionamento(cadastroDTO cadastroDTO) {
+    public EmpresaRespostaDTO cadastrarRelacionamento(cadastroDTO cadastroDTO) {
         List<Investimento> listaInvestimento = investimentoRepository.findAll();
         Usuario usuario = usuarioRepository.findById(cadastroDTO.getUsuario()).get();
 
@@ -51,11 +51,14 @@ public class RelacionamentoService {
 
         novoCadastro.setUsuario(usuario);
 
+        // Setando o CROT
         novoCadastro.setCrot(cadastroDTO.isTemChequeEspecial() ? "SIM" : "NÃO");
 
+        // Adicionando os sócios
         novoCadastro.getSocio().add(new Socio(cadastroDTO.getSocio1(), cadastroDTO.getCnpj1()));
         novoCadastro.getSocio().add(new Socio(cadastroDTO.getSocio2(), cadastroDTO.getCnpj2()));
 
+        // Adicionando os investimentos vindo da lista do DTO, filtrando pelo nome
         cadastroDTO.getInvestimentosSelecionados().forEach(nomeInvestimento -> {
             listaInvestimento.stream()
                     .filter(i -> i.getInvestimento().equals(nomeInvestimento))
@@ -63,11 +66,13 @@ public class RelacionamentoService {
                     .ifPresent(novoCadastro.getInvestimento()::add);
         });
 
+        // Adicionando o rating de crédito vindo do DTO, filtrando pelo nome
         listaRatingCredito.stream()
                 .filter(rc -> rc.getRatingCredito().equals(cadastroDTO.getRatingCredito()))
                 .findFirst()
                 .ifPresent(novoCadastro::setRatingCredito);
 
+        // Adicionando os produtos e serviços vindo da lista do DTO, filtrando pelo nome
         List<ProdutosServicos> listaProdutoServicos = produtoServicosRepository.findAll();
         cadastroDTO.getProdutosServicosSelecionados().forEach(nomeProdutoServico -> {
             listaProdutoServicos.stream()
@@ -76,46 +81,113 @@ public class RelacionamentoService {
                     .ifPresent(novoCadastro.getProdutosServicos()::add);
         });
 
-        empresaRepository.save(novoCadastro);
+        Empresa relacionamentoCadastrado = empresaRepository.save(novoCadastro);
+
+        EmpresaRespostaDTO dtoResposta = new EmpresaRespostaDTO();
+
+        List<SocioDTO> socios = new ArrayList<>();
+        List<String> nomesProdutosServicos = new ArrayList<>();
+        List<String> nomesInvestimentos = new ArrayList<>();
+
+        for (Socio socio : relacionamentoCadastrado.getSocio()) {
+            socios.add(new SocioDTO(socio.getNome_socio(), socio.getCpfcnpj_socio()));
+        }
+
+        for (ProdutosServicos produtoServico : relacionamentoCadastrado.getProdutosServicos()) {
+            nomesProdutosServicos.add(produtoServico.getProduto_servico());
+        }
+
+        for (Investimento investimento : relacionamentoCadastrado.getInvestimento()) {
+            nomesInvestimentos.add(investimento.getInvestimento());
+        }
+
+        dtoResposta.setId(relacionamentoCadastrado.getId_empresa());
+        dtoResposta.setNomeEmpresa(relacionamentoCadastrado.getNome_empresa());
+        dtoResposta.setCnpj(relacionamentoCadastrado.getCnpj_empresa());
+        dtoResposta.setConta(relacionamentoCadastrado.getConta());
+        dtoResposta.setTelefone(relacionamentoCadastrado.getTelefone());
+        dtoResposta.setEmail(relacionamentoCadastrado.getEmail());
+        dtoResposta.setTemChequeEspecial(relacionamentoCadastrado.getCrot());
+        dtoResposta.setNomeUsuarioResponsavel(relacionamentoCadastrado.getUsuario().getNome_usuario());
+        dtoResposta.setSocios(socios);
+        dtoResposta.setNomesInvestimentos(nomesInvestimentos);
+        dtoResposta.setRatingDescricao(relacionamentoCadastrado.getRatingCredito().getRatingCredito());
+        dtoResposta.setNomesProdutosServicos(nomesProdutosServicos);
+
+        return dtoResposta;
     }
 
-    public void editarRelacionamento(Long idCadastro, cadastroDTO cadastroDTO) {
+    public EmpresaRespostaDTO editarRelacionamento(Long idCadastro, cadastroDTO cadastroDTO) {
 
         Empresa empresaExistente = empresaRepository.findById(idCadastro).get();
 
-        if (empresaExistente != null) {
-
-            empresaExistente.setNome_empresa(cadastroDTO.getNomeEmpresa());
-            empresaExistente.setCnpj_empresa(cadastroDTO.getCnpj());
-            empresaExistente.setConta(cadastroDTO.getConta());
-            empresaExistente.setTelefone(cadastroDTO.getTelefone());
-            empresaExistente.setEmail(cadastroDTO.getEmail());
-            empresaExistente.setCrot(cadastroDTO.isTemChequeEspecial() ? "SIM" : "NÃO");
-
-            Usuario usuario = usuarioRepository.findById(cadastroDTO.getUsuario()).get();
-            empresaExistente.setUsuario(usuario);
-
-            empresaExistente.getSocio().clear();
-            empresaExistente.getSocio().add(new Socio(cadastroDTO.getSocio1(), cadastroDTO.getCnpj1()));
-            empresaExistente.getSocio().add(new Socio(cadastroDTO.getSocio2(), cadastroDTO.getCnpj2()));
-
-            List<Investimento> listaInvestimento = investimentoRepository.findAll();
-            empresaExistente.getInvestimento().clear();
-            cadastroDTO.getInvestimentosSelecionados().forEach(nomeInvestimento -> {
-                listaInvestimento.stream()
-                        .filter(i -> i.getInvestimento().equals(nomeInvestimento))
-                        .findFirst()
-                        .ifPresent(empresaExistente.getInvestimento()::add);
-            });
-
-            List<RatingCredito> listaRatingCredito = ratingCreditoRepository.findAll();
-            listaRatingCredito.stream()
-                    .filter(rc -> rc.getRatingCredito().equals(cadastroDTO.getRatingCredito()))
-                    .findFirst()
-                    .ifPresent(empresaExistente::setRatingCredito);
-
-            empresaRepository.save(empresaExistente);
+        if (empresaExistente == null) {
+            return null;
         }
+
+        empresaExistente.setNome_empresa(cadastroDTO.getNomeEmpresa());
+        empresaExistente.setCnpj_empresa(cadastroDTO.getCnpj());
+        empresaExistente.setConta(cadastroDTO.getConta());
+        empresaExistente.setTelefone(cadastroDTO.getTelefone());
+        empresaExistente.setEmail(cadastroDTO.getEmail());
+        empresaExistente.setCrot(cadastroDTO.isTemChequeEspecial() ? "SIM" : "NÃO");
+
+        Usuario usuario = usuarioRepository.findById(cadastroDTO.getUsuario()).get();
+        empresaExistente.setUsuario(usuario);
+
+        empresaExistente.getSocio().clear();
+        empresaExistente.getSocio().add(new Socio(cadastroDTO.getSocio1(), cadastroDTO.getCnpj1()));
+        empresaExistente.getSocio().add(new Socio(cadastroDTO.getSocio2(), cadastroDTO.getCnpj2()));
+
+        List<Investimento> listaInvestimento = investimentoRepository.findAll();
+        empresaExistente.getInvestimento().clear();
+        cadastroDTO.getInvestimentosSelecionados().forEach(nomeInvestimento -> {
+            listaInvestimento.stream()
+                    .filter(i -> i.getInvestimento().equals(nomeInvestimento))
+                    .findFirst()
+                    .ifPresent(empresaExistente.getInvestimento()::add);
+        });
+
+        List<RatingCredito> listaRatingCredito = ratingCreditoRepository.findAll();
+        listaRatingCredito.stream()
+                .filter(rc -> rc.getRatingCredito().equals(cadastroDTO.getRatingCredito()))
+                .findFirst()
+                .ifPresent(empresaExistente::setRatingCredito);
+
+        Empresa relacionamentoEditado = empresaRepository.save(empresaExistente);
+
+        EmpresaRespostaDTO dtoResposta = new EmpresaRespostaDTO();
+
+        List<SocioDTO> socios = new ArrayList<>();
+        List<String> nomesProdutosServicos = new ArrayList<>();
+        List<String> nomesInvestimentos = new ArrayList<>();
+
+        for (Socio socio : relacionamentoEditado.getSocio()) {
+            socios.add(new SocioDTO(socio.getNome_socio(), socio.getCpfcnpj_socio()));
+        }
+
+        for (ProdutosServicos produtoServico : relacionamentoEditado.getProdutosServicos()) {
+            nomesProdutosServicos.add(produtoServico.getProduto_servico());
+        }
+
+        for (Investimento investimento : relacionamentoEditado.getInvestimento()) {
+            nomesInvestimentos.add(investimento.getInvestimento());
+        }
+
+        dtoResposta.setId(relacionamentoEditado.getId_empresa());
+        dtoResposta.setNomeEmpresa(relacionamentoEditado.getNome_empresa());
+        dtoResposta.setCnpj(relacionamentoEditado.getCnpj_empresa());
+        dtoResposta.setConta(relacionamentoEditado.getConta());
+        dtoResposta.setTelefone(relacionamentoEditado.getTelefone());
+        dtoResposta.setEmail(relacionamentoEditado.getEmail());
+        dtoResposta.setTemChequeEspecial(relacionamentoEditado.getCrot());
+        dtoResposta.setNomeUsuarioResponsavel(relacionamentoEditado.getUsuario().getNome_usuario());
+        dtoResposta.setSocios(socios);
+        dtoResposta.setNomesInvestimentos(nomesInvestimentos);
+        dtoResposta.setRatingDescricao(relacionamentoEditado.getRatingCredito().getRatingCredito());
+        dtoResposta.setNomesProdutosServicos(nomesProdutosServicos);
+
+        return dtoResposta;
     }
 
     public EmpresaRespostaDTO buscarPorIdFormatado(long id) {

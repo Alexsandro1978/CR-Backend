@@ -1,8 +1,11 @@
 package com.alexsandro.cr.service;
 
 import com.alexsandro.cr.DTO.requisicao.RatingCreditoDTO;
+import com.alexsandro.cr.DTO.resposta.RatingCreditoRespostaDTO;
 import com.alexsandro.cr.entity.RatingCredito;
 import com.alexsandro.cr.repository.RatingCreditoRepository;
+
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -16,12 +19,19 @@ public class RatingCreditoService {
         this.ratingRepository = ratingRepository;
     }
 
-    public void salvar(RatingCreditoDTO dto) {
+    public RatingCreditoRespostaDTO salvar(RatingCreditoDTO dto) {
         RatingCredito ratingCredito = new RatingCredito(dto.getRatingCredito());
-        ratingRepository.save(ratingCredito);
+        RatingCredito rating = ratingRepository.save(ratingCredito);
+
+        RatingCreditoRespostaDTO dtoResposta = new RatingCreditoRespostaDTO();
+
+        dtoResposta.setId(rating.getId_rating_credito());
+        dtoResposta.setRatingCredito(rating.getRatingCredito());
+
+        return dtoResposta;
     }
 
-    public void editar(Long id, RatingCreditoDTO dto) {
+    public RatingCreditoRespostaDTO editar(Long id, RatingCreditoDTO dto) {
         RatingCredito ratingCredito = ratingRepository.findById(id).get();
 
         if (ratingCredito == null) {
@@ -29,7 +39,14 @@ public class RatingCreditoService {
         }
 
         ratingCredito.setRatingCredito(dto.getRatingCredito());
-        ratingRepository.save(ratingCredito);
+        RatingCredito rating = ratingRepository.save(ratingCredito);
+
+        RatingCreditoRespostaDTO dtoResposta = new RatingCreditoRespostaDTO();
+
+        dtoResposta.setId(rating.getId_rating_credito());
+        dtoResposta.setRatingCredito(rating.getRatingCredito());
+
+        return dtoResposta;
     }
 
     public void excluir(long id) {
@@ -41,8 +58,25 @@ public class RatingCreditoService {
         }
     }
 
-    public List<RatingCredito> listarTodos() {
-        return ratingRepository.findAll();
+    public List<RatingCreditoRespostaDTO> listarTodos() {
+        List<RatingCredito> ratings = ratingRepository.findAll();
+
+        if (ratings.isEmpty()) {
+            throw new RuntimeException("Não foi possível listar: Ratings de Crédito não encontrados.");
+        }
+
+        List<RatingCreditoRespostaDTO> ratingsResposta = new ArrayList<>();
+
+        for (RatingCredito rating : ratings) {
+            RatingCreditoRespostaDTO dto = new RatingCreditoRespostaDTO();
+
+            dto.setId(rating.getId_rating_credito());
+            dto.setRatingCredito(rating.getRatingCredito());
+
+            ratingsResposta.add(dto);
+        }
+
+        return ratingsResposta;
     }
 
     public RatingCredito buscarPorId(long id) {

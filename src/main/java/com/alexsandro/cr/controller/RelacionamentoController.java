@@ -2,7 +2,7 @@ package com.alexsandro.cr.controller;
 
 import java.util.List;
 
-import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -27,24 +27,26 @@ public class RelacionamentoController {
     }
 
     @PostMapping
-    public void cadastrarRelacionamento(@RequestBody cadastroDTO cadastroDTO) {
-        relacionamentoService.cadastrarRelacionamento(cadastroDTO);
+    public ResponseEntity<EmpresaRespostaDTO> cadastrarRelacionamento(@RequestBody cadastroDTO cadastroDTO) {
+        return ResponseEntity.ok(relacionamentoService.cadastrarRelacionamento(cadastroDTO));
     }
 
     @PutMapping("/{id}")
-    public void editarRelacionamento(@PathVariable Long id, @RequestBody cadastroDTO cadastroDTO) {
-        relacionamentoService.editarRelacionamento(id, cadastroDTO);
+    public ResponseEntity<EmpresaRespostaDTO> editarRelacionamento(@PathVariable Long id,
+            @RequestBody cadastroDTO cadastroDTO) {
+        return ResponseEntity.ok(relacionamentoService.editarRelacionamento(id, cadastroDTO));
     }
 
     @GetMapping("/{id}")
-    public EmpresaRespostaDTO buscarPorIdFormatado(@PathVariable Long id) {
-        return relacionamentoService.buscarPorIdFormatado(id);
+    public ResponseEntity<EmpresaRespostaDTO> buscarPorIdFormatado(@PathVariable Long id) {
+        return ResponseEntity.ok(relacionamentoService.buscarPorIdFormatado(id));
     }
 
     @GetMapping
-    public List<EmpresaRespostaDTO> listarTodosFormatado(@RequestBody pesquisaDTO pesquisaDTO) {
-        return relacionamentoService.listarFiltrando(pesquisaDTO.getUsuarioId(), pesquisaDTO.getFiltro(),
-                pesquisaDTO.getValor());
+    public ResponseEntity<List<EmpresaRespostaDTO>> listarTodosFormatado(@RequestBody pesquisaDTO pesquisaDTO) {
+        return ResponseEntity
+                .ok(relacionamentoService.listarFiltrando(pesquisaDTO.getUsuarioId(), pesquisaDTO.getFiltro(),
+                        pesquisaDTO.getValor()));
     }
 
 }
