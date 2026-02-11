@@ -23,7 +23,7 @@ public class UsuarioService {
     }
 
     public UsuarioRespostaDTO autenticar(LoginDTO loginDTO) {
-        Usuario usuario = usuarioRepository.findByNome_usuario(loginDTO.getUsuario());
+        Usuario usuario = usuarioRepository.findByNomeUsuario(loginDTO.getUsuario());
 
         String senhaCriptografada = passwordEncoder.encode(loginDTO.getSenha());
 
@@ -31,15 +31,15 @@ public class UsuarioService {
             throw new RuntimeException("Usuário não encontrado");
         }
 
-        if (!usuario.getSenha_usuario().equals(senhaCriptografada)) {
+        if (!usuario.getSenhaUsuario().equals(senhaCriptografada)) {
             throw new RuntimeException("Senha inválida");
         }
 
         UsuarioRespostaDTO dto = new UsuarioRespostaDTO();
 
-        dto.setId_usuario(usuario.getId_usuario());
-        dto.setNome_usuario(usuario.getNome_usuario());
-        dto.setTipo_usuario(usuario.getTipo_usuario());
+        dto.setId_usuario(usuario.getIdUsuario());
+        dto.setNome_usuario(usuario.getNomeUsuario());
+        dto.setTipo_usuario(usuario.getTipoUsuario());
 
         return dto;
     }
@@ -47,19 +47,19 @@ public class UsuarioService {
     public UsuarioRespostaDTO salvar(UsuarioDTO dto) {
         Usuario usuario = new Usuario();
 
-        usuario.setNome_usuario(dto.getNome_usuario());
+        usuario.setNomeUsuario(dto.getNome_usuario());
 
         String senhaCriptografada = passwordEncoder.encode(dto.getSenha_usuario());
-        usuario.setSenha_usuario(senhaCriptografada);
-        usuario.setTipo_usuario(dto.getTipo_usuario());
+        usuario.setSenhaUsuario(senhaCriptografada);
+        usuario.setTipoUsuario(dto.getTipo_usuario());
 
         usuarioRepository.save(usuario);
 
         UsuarioRespostaDTO dtoResposta = new UsuarioRespostaDTO();
 
-        dtoResposta.setId_usuario(usuario.getId_usuario());
-        dtoResposta.setNome_usuario(usuario.getNome_usuario());
-        dtoResposta.setTipo_usuario(usuario.getTipo_usuario());
+        dtoResposta.setId_usuario(usuario.getIdUsuario());
+        dtoResposta.setNome_usuario(usuario.getNomeUsuario());
+        dtoResposta.setTipo_usuario(usuario.getTipoUsuario());
 
         return dtoResposta;
     }
@@ -73,23 +73,25 @@ public class UsuarioService {
 
         String senhaCriptografada = passwordEncoder.encode(dto.getSenha_usuario());
 
-        usuario.setNome_usuario(dto.getNome_usuario());
-        usuario.setSenha_usuario(senhaCriptografada);
-        usuario.setTipo_usuario(dto.getTipo_usuario());
+        usuario.setNomeUsuario(dto.getNome_usuario());
+        usuario.setSenhaUsuario(senhaCriptografada);
+        usuario.setTipoUsuario(dto.getTipo_usuario());
 
         usuarioRepository.save(usuario);
 
         UsuarioRespostaDTO dtoResposta = new UsuarioRespostaDTO();
 
-        dtoResposta.setId_usuario(usuario.getId_usuario());
-        dtoResposta.setNome_usuario(usuario.getNome_usuario());
-        dtoResposta.setTipo_usuario(usuario.getTipo_usuario());
+        dtoResposta.setId_usuario(usuario.getIdUsuario());
+        dtoResposta.setNome_usuario(usuario.getNomeUsuario());
+        dtoResposta.setTipo_usuario(usuario.getTipoUsuario());
 
         return dtoResposta;
     }
 
-    public List<UsuarioRespostaDTO> listarTodosFormatado() {
+    public List<UsuarioRespostaDTO> listarTodos() {
         List<Usuario> usuarios = usuarioRepository.findAll();
+
+        System.out.println("Usuarios: " + usuarios.size());
 
         if (usuarios.isEmpty()) {
             throw new RuntimeException("Não foi possível listar: Usuários não encontrados.");
@@ -100,9 +102,9 @@ public class UsuarioService {
         for (Usuario usuario : usuarios) {
             UsuarioRespostaDTO dto = new UsuarioRespostaDTO();
 
-            dto.setId_usuario(usuario.getId_usuario());
-            dto.setNome_usuario(usuario.getNome_usuario());
-            dto.setTipo_usuario(usuario.getTipo_usuario());
+            dto.setId_usuario(usuario.getIdUsuario());
+            dto.setNome_usuario(usuario.getNomeUsuario());
+            dto.setTipo_usuario(usuario.getTipoUsuario());
 
             usuariosResposta.add(dto);
         }
@@ -119,9 +121,9 @@ public class UsuarioService {
 
         UsuarioRespostaDTO dto = new UsuarioRespostaDTO();
 
-        dto.setId_usuario(usuario.getId_usuario());
-        dto.setNome_usuario(usuario.getNome_usuario());
-        dto.setTipo_usuario(usuario.getTipo_usuario());
+        dto.setId_usuario(usuario.getIdUsuario());
+        dto.setNome_usuario(usuario.getNomeUsuario());
+        dto.setTipo_usuario(usuario.getTipoUsuario());
 
         return dto;
     }

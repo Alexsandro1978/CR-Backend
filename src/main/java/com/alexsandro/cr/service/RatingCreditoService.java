@@ -25,7 +25,7 @@ public class RatingCreditoService {
 
         RatingCreditoRespostaDTO dtoResposta = new RatingCreditoRespostaDTO();
 
-        dtoResposta.setId(rating.getId_rating_credito());
+        dtoResposta.setId(rating.getIdRatingCredito());
         dtoResposta.setRatingCredito(rating.getRatingCredito());
 
         return dtoResposta;
@@ -43,7 +43,7 @@ public class RatingCreditoService {
 
         RatingCreditoRespostaDTO dtoResposta = new RatingCreditoRespostaDTO();
 
-        dtoResposta.setId(rating.getId_rating_credito());
+        dtoResposta.setId(rating.getIdRatingCredito());
         dtoResposta.setRatingCredito(rating.getRatingCredito());
 
         return dtoResposta;
@@ -70,7 +70,7 @@ public class RatingCreditoService {
         for (RatingCredito rating : ratings) {
             RatingCreditoRespostaDTO dto = new RatingCreditoRespostaDTO();
 
-            dto.setId(rating.getId_rating_credito());
+            dto.setId(rating.getIdRatingCredito());
             dto.setRatingCredito(rating.getRatingCredito());
 
             ratingsResposta.add(dto);

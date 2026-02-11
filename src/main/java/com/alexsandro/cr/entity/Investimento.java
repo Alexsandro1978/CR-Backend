@@ -1,5 +1,6 @@
 package com.alexsandro.cr.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,7 +14,8 @@ import java.util.Set;
 public class Investimento {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id_investimento;
+    @Column(name = "id_investimento")
+    private Long idInvestimento;
 
     private String investimento;
 
@@ -27,8 +29,8 @@ public class Investimento {
         this.investimento = investimento;
     }
 
-    public long getId_investimento() {
-        return id_investimento;
+    public Long getIdInvestimento() {
+        return idInvestimento;
     }
 
     public String getInvestimento() {

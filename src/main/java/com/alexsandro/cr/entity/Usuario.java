@@ -1,12 +1,7 @@
 package com.alexsandro.cr.entity;
 
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,11 +11,17 @@ public class Usuario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id_usuario;
+    @Column(name = "id_usuario")
+    private Long idUsuario;
 
-    private String nome_usuario;
-    private String senha_usuario;
-    private String tipo_usuario;
+    @Column(name = "nome_usuario")
+    private String nomeUsuario;
+
+    @Column(name = "senha_usuario")
+    private String senhaUsuario;
+
+    @Column(name = "tipo_usuario")
+    private String tipoUsuario;
 
     @OneToMany(mappedBy = "usuario", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Empresa> empresa = new ArrayList<>();
@@ -28,37 +29,49 @@ public class Usuario {
     public Usuario() {
     }
 
-    public Usuario(String nome_usuario, String senha_usuario, String tipo_usuario) {
-        this.nome_usuario = nome_usuario;
-        this.senha_usuario = senha_usuario;
-        this.tipo_usuario = tipo_usuario;
+    public Usuario(String nomeUsuario, String senhaUsuario, String tipoUsuario) {
+        this.nomeUsuario = nomeUsuario;
+        this.senhaUsuario = senhaUsuario;
+        this.tipoUsuario = tipoUsuario;
     }
 
-    public long getId_usuario() {
-        return id_usuario;
+    public Long getIdUsuario() {
+        return idUsuario;
     }
 
-    public String getNome_usuario() {
-        return nome_usuario;
+    public void setIdUsuario(Long idUsuario) {
+        this.idUsuario = idUsuario;
     }
 
-    public void setNome_usuario(String nome_usuario) {
-        this.nome_usuario = nome_usuario;
+    public String getNomeUsuario() {
+        return nomeUsuario;
     }
 
-    public String getSenha_usuario() {
-        return senha_usuario;
+    public void setNomeUsuario(String nomeUsuario) {
+        this.nomeUsuario = nomeUsuario;
     }
 
-    public void setSenha_usuario(String senha_usuario) {
-        this.senha_usuario = senha_usuario;
+    public String getSenhaUsuario() {
+        return senhaUsuario;
     }
 
-    public String getTipo_usuario() {
-        return tipo_usuario;
+    public void setSenhaUsuario(String senhaUsuario) {
+        this.senhaUsuario = senhaUsuario;
     }
 
-    public void setTipo_usuario(String tipo_usuario) {
-        this.tipo_usuario = tipo_usuario;
+    public String getTipoUsuario() {
+        return tipoUsuario;
+    }
+
+    public void setTipoUsuario(String tipoUsuario) {
+        this.tipoUsuario = tipoUsuario;
+    }
+
+    public List<Empresa> getEmpresa() {
+        return empresa;
+    }
+
+    public void setEmpresa(List<Empresa> empresa) {
+        this.empresa = empresa;
     }
 }

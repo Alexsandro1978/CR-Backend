@@ -1,5 +1,6 @@
 package com.alexsandro.cr.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,9 +14,11 @@ import java.util.Set;
 public class RatingCredito {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id_rating_credito;
+    @Column(name = "id_rating_credito")
+    private Long idRatingCredito;
 
-    private String rating_credito;
+    @Column(name = "rating_credito")
+    private String ratingCredito;
 
     @OneToMany(mappedBy = "ratingCredito")
     private Set<Empresa> empresa;
@@ -23,19 +26,19 @@ public class RatingCredito {
     public RatingCredito() {
     }
 
-    public RatingCredito(String rating_credito) {
-        this.rating_credito = rating_credito;
+    public RatingCredito(String ratingCredito) {
+        this.ratingCredito = ratingCredito;
     }
 
-    public long getId_rating_credito() {
-        return id_rating_credito;
+    public Long getIdRatingCredito() {
+        return idRatingCredito;
     }
 
     public String getRatingCredito() {
-        return rating_credito;
+        return ratingCredito;
     }
 
     public void setRatingCredito(String ratingCredito) {
-        this.rating_credito = ratingCredito;
+        this.ratingCredito = ratingCredito;
     }
 }

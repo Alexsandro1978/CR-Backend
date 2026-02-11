@@ -42,7 +42,7 @@ public class UsuarioController {
 
     @GetMapping
     public ResponseEntity<List<UsuarioRespostaDTO>> buscarUsuarios() {
-        return ResponseEntity.ok(usuarioService.listarTodosFormatado());
+        return ResponseEntity.ok(usuarioService.listarTodos());
     }
 
 }

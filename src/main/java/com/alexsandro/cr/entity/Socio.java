@@ -1,5 +1,6 @@
 package com.alexsandro.cr.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,10 +14,14 @@ import java.util.Set;
 public class Socio {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id_socio;
+    @Column(name = "id_socio")
+    private Long idSocio;
 
-    private String nome_socio;
-    private String cpfcnpj_socio;
+    @Column(name = "nome_socio")
+    private String nomeSocio;
+
+    @Column(name = "cpfcnpj_socio")
+    private String cpfcnpjSocio;
 
     @ManyToMany(mappedBy = "socio")
     private Set<Empresa> empresa;
@@ -24,32 +29,32 @@ public class Socio {
     public Socio() {
     }
 
-    public Socio(String nome_socio, String cpfcnpj_socio) {
-        this.nome_socio = nome_socio;
-        this.cpfcnpj_socio = cpfcnpj_socio;
+    public Socio(String nomeSocio, String cpfcnpjSocio) {
+        this.nomeSocio = nomeSocio;
+        this.cpfcnpjSocio = cpfcnpjSocio;
     }
 
-    public long getId_socio() {
-        return id_socio;
+    public Long getIdSocio() {
+        return idSocio;
     }
 
-    public void setId_socio(long id_socio) {
-        this.id_socio = id_socio;
+    public void setIdSocio(Long idSocio) {
+        this.idSocio = idSocio;
     }
 
-    public String getNome_socio() {
-        return nome_socio;
+    public String getNomeSocio() {
+        return nomeSocio;
     }
 
-    public void setNome_socio(String nome_socio) {
-        this.nome_socio = nome_socio;
+    public void setNomeSocio(String nomeSocio) {
+        this.nomeSocio = nomeSocio;
     }
 
-    public String getCpfcnpj_socio() {
-        return cpfcnpj_socio;
+    public String getCpfcnpjSocio() {
+        return cpfcnpjSocio;
     }
 
-    public void setCpfcnpj_socio(String cpfcnpj_socio) {
-        this.cpfcnpj_socio = cpfcnpj_socio;
+    public void setCpfcnpjSocio(String cpfcnpjSocio) {
+        this.cpfcnpjSocio = cpfcnpjSocio;
     }
 }

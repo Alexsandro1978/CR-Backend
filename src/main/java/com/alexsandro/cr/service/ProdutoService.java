@@ -27,8 +27,8 @@ public class ProdutoService {
 
         ProdutoRespostaDTO dtoResposta = new ProdutoRespostaDTO();
 
-        dtoResposta.setId(produto.getId_produtos_servicos());
-        dtoResposta.setProduto(produto.getProduto_servico());
+        dtoResposta.setId(produto.getIdProdutosServicos());
+        dtoResposta.setProduto(produto.getProdutoServico());
 
         return dtoResposta;
     }
@@ -40,13 +40,13 @@ public class ProdutoService {
             throw new RuntimeException("Não foi possível editar: Produto não encontrado.");
         }
 
-        produtoEditar.setProduto_servico(dto.getProduto());
+        produtoEditar.setProdutoServico(dto.getProduto());
         produtosRepository.save(produtoEditar);
 
         ProdutoRespostaDTO dtoResposta = new ProdutoRespostaDTO();
 
-        dtoResposta.setId(produtoEditar.getId_produtos_servicos());
-        dtoResposta.setProduto(produtoEditar.getProduto_servico());
+        dtoResposta.setId(produtoEditar.getIdProdutosServicos());
+        dtoResposta.setProduto(produtoEditar.getProdutoServico());
 
         return dtoResposta;
     }
@@ -73,8 +73,8 @@ public class ProdutoService {
         for (ProdutosServicos produto : produtos) {
             ProdutoRespostaDTO dto = new ProdutoRespostaDTO();
 
-            dto.setId(produto.getId_produtos_servicos());
-            dto.setProduto(produto.getProduto_servico());
+            dto.setId(produto.getIdProdutosServicos());
+            dto.setProduto(produto.getProdutoServico());
 
             produtosResposta.add(dto);
         }

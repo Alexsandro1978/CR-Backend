@@ -1,6 +1,7 @@
 package com.alexsandro.cr.entity;
 
 import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -19,10 +20,15 @@ public class Empresa {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id_empresa;
 
-    private String nome_empresa;
-    private String cnpj_empresa;
+    @Column(name = "id_empresa")
+    private Long idEmpresa;
+
+    @Column(name = "nome_empresa")
+    private String nomeEmpresa;
+
+    @Column(name = "cnpj_empresa")
+    private String cnpjEmpresa;
     private String conta;
     private String telefone;
     private String email;
@@ -51,36 +57,36 @@ public class Empresa {
     public Empresa() {
     }
 
-    public Empresa(String nome_empresa, String cnpj_empresa, String conta, String telefone, String email) {
-        this.nome_empresa = nome_empresa;
-        this.cnpj_empresa = cnpj_empresa;
+    public Empresa(String nomeEmpresa, String cnpjEmpresa, String conta, String telefone, String email) {
+        this.nomeEmpresa = nomeEmpresa;
+        this.cnpjEmpresa = cnpjEmpresa;
         this.conta = conta;
         this.telefone = telefone;
         this.email = email;
     }
 
-    public long getId_empresa() {
-        return id_empresa;
+    public Long getIdEmpresa() {
+        return idEmpresa;
     }
 
-    public void setId_empresa(long id_empresa) {
-        this.id_empresa = id_empresa;
+    public void setIdEmpresa(Long idEmpresa) {
+        this.idEmpresa = idEmpresa;
     }
 
-    public String getNome_empresa() {
-        return nome_empresa;
+    public String getNomeEmpresa() {
+        return nomeEmpresa;
     }
 
-    public void setNome_empresa(String nome_empresa) {
-        this.nome_empresa = nome_empresa;
+    public void setNomeEmpresa(String nomeEmpresa) {
+        this.nomeEmpresa = nomeEmpresa;
     }
 
-    public String getCnpj_empresa() {
-        return cnpj_empresa;
+    public String getCnpjEmpresa() {
+        return cnpjEmpresa;
     }
 
-    public void setCnpj_empresa(String cnpj_empresa) {
-        this.cnpj_empresa = cnpj_empresa;
+    public void setCnpjEmpresa(String cnpjEmpresa) {
+        this.cnpjEmpresa = cnpjEmpresa;
     }
 
     public String getConta() {

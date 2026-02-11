@@ -76,7 +76,7 @@ public class RelacionamentoService {
         List<ProdutosServicos> listaProdutoServicos = produtoServicosRepository.findAll();
         cadastroDTO.getProdutosServicosSelecionados().forEach(nomeProdutoServico -> {
             listaProdutoServicos.stream()
-                    .filter(ps -> ps.getProduto_servico().equals(nomeProdutoServico))
+                    .filter(ps -> ps.getProdutoServico().equals(nomeProdutoServico))
                     .findFirst()
                     .ifPresent(novoCadastro.getProdutosServicos()::add);
         });
@@ -90,25 +90,25 @@ public class RelacionamentoService {
         List<String> nomesInvestimentos = new ArrayList<>();
 
         for (Socio socio : relacionamentoCadastrado.getSocio()) {
-            socios.add(new SocioDTO(socio.getNome_socio(), socio.getCpfcnpj_socio()));
+            socios.add(new SocioDTO(socio.getNomeSocio(), socio.getCpfcnpjSocio()));
         }
 
         for (ProdutosServicos produtoServico : relacionamentoCadastrado.getProdutosServicos()) {
-            nomesProdutosServicos.add(produtoServico.getProduto_servico());
+            nomesProdutosServicos.add(produtoServico.getProdutoServico());
         }
 
         for (Investimento investimento : relacionamentoCadastrado.getInvestimento()) {
             nomesInvestimentos.add(investimento.getInvestimento());
         }
 
-        dtoResposta.setId(relacionamentoCadastrado.getId_empresa());
-        dtoResposta.setNomeEmpresa(relacionamentoCadastrado.getNome_empresa());
-        dtoResposta.setCnpj(relacionamentoCadastrado.getCnpj_empresa());
+        dtoResposta.setId(relacionamentoCadastrado.getIdEmpresa());
+        dtoResposta.setNomeEmpresa(relacionamentoCadastrado.getNomeEmpresa());
+        dtoResposta.setCnpj(relacionamentoCadastrado.getCnpjEmpresa());
         dtoResposta.setConta(relacionamentoCadastrado.getConta());
         dtoResposta.setTelefone(relacionamentoCadastrado.getTelefone());
         dtoResposta.setEmail(relacionamentoCadastrado.getEmail());
         dtoResposta.setTemChequeEspecial(relacionamentoCadastrado.getCrot());
-        dtoResposta.setNomeUsuarioResponsavel(relacionamentoCadastrado.getUsuario().getNome_usuario());
+        dtoResposta.setNomeUsuarioResponsavel(relacionamentoCadastrado.getUsuario().getNomeUsuario());
         dtoResposta.setSocios(socios);
         dtoResposta.setNomesInvestimentos(nomesInvestimentos);
         dtoResposta.setRatingDescricao(relacionamentoCadastrado.getRatingCredito().getRatingCredito());
@@ -125,8 +125,8 @@ public class RelacionamentoService {
             return null;
         }
 
-        empresaExistente.setNome_empresa(cadastroDTO.getNomeEmpresa());
-        empresaExistente.setCnpj_empresa(cadastroDTO.getCnpj());
+        empresaExistente.setNomeEmpresa(cadastroDTO.getNomeEmpresa());
+        empresaExistente.setCnpjEmpresa(cadastroDTO.getCnpj());
         empresaExistente.setConta(cadastroDTO.getConta());
         empresaExistente.setTelefone(cadastroDTO.getTelefone());
         empresaExistente.setEmail(cadastroDTO.getEmail());
@@ -163,25 +163,25 @@ public class RelacionamentoService {
         List<String> nomesInvestimentos = new ArrayList<>();
 
         for (Socio socio : relacionamentoEditado.getSocio()) {
-            socios.add(new SocioDTO(socio.getNome_socio(), socio.getCpfcnpj_socio()));
+            socios.add(new SocioDTO(socio.getNomeSocio(), socio.getCpfcnpjSocio()));
         }
 
         for (ProdutosServicos produtoServico : relacionamentoEditado.getProdutosServicos()) {
-            nomesProdutosServicos.add(produtoServico.getProduto_servico());
+            nomesProdutosServicos.add(produtoServico.getProdutoServico());
         }
 
         for (Investimento investimento : relacionamentoEditado.getInvestimento()) {
             nomesInvestimentos.add(investimento.getInvestimento());
         }
 
-        dtoResposta.setId(relacionamentoEditado.getId_empresa());
-        dtoResposta.setNomeEmpresa(relacionamentoEditado.getNome_empresa());
-        dtoResposta.setCnpj(relacionamentoEditado.getCnpj_empresa());
+        dtoResposta.setId(relacionamentoEditado.getIdEmpresa());
+        dtoResposta.setNomeEmpresa(relacionamentoEditado.getNomeEmpresa());
+        dtoResposta.setCnpj(relacionamentoEditado.getCnpjEmpresa());
         dtoResposta.setConta(relacionamentoEditado.getConta());
         dtoResposta.setTelefone(relacionamentoEditado.getTelefone());
         dtoResposta.setEmail(relacionamentoEditado.getEmail());
         dtoResposta.setTemChequeEspecial(relacionamentoEditado.getCrot());
-        dtoResposta.setNomeUsuarioResponsavel(relacionamentoEditado.getUsuario().getNome_usuario());
+        dtoResposta.setNomeUsuarioResponsavel(relacionamentoEditado.getUsuario().getNomeUsuario());
         dtoResposta.setSocios(socios);
         dtoResposta.setNomesInvestimentos(nomesInvestimentos);
         dtoResposta.setRatingDescricao(relacionamentoEditado.getRatingCredito().getRatingCredito());
@@ -193,20 +193,20 @@ public class RelacionamentoService {
     public EmpresaRespostaDTO buscarPorIdFormatado(long id) {
         Empresa empresa = empresaRepository.findById(id).get();
 
-        if (empresa == null || empresa.getId_empresa() == 0) {
+        if (empresa == null || empresa.getIdEmpresa() == 0) {
             return null;
         }
 
         EmpresaRespostaDTO dto = new EmpresaRespostaDTO();
 
-        dto.setId(empresa.getId_empresa());
-        dto.setNomeEmpresa(empresa.getNome_empresa());
-        dto.setCnpj(empresa.getCnpj_empresa());
+        dto.setId(empresa.getIdEmpresa());
+        dto.setNomeEmpresa(empresa.getNomeEmpresa());
+        dto.setCnpj(empresa.getCnpjEmpresa());
         dto.setConta(empresa.getConta());
         dto.setEmail(empresa.getEmail());
 
         if (empresa.getUsuario() != null) {
-            dto.setNomeUsuarioResponsavel(empresa.getUsuario().getNome_usuario());
+            dto.setNomeUsuarioResponsavel(empresa.getUsuario().getNomeUsuario());
         }
 
         if (empresa.getRatingCredito() != null) {
@@ -218,12 +218,19 @@ public class RelacionamentoService {
                 .collect(Collectors.toList());
         dto.setNomesInvestimentos(nomesInvestimentos);
 
+        dto.setTemChequeEspecial(empresa.getCrot());
+
+        List<String> nomesProdutosServicos = empresa.getProdutosServicos().stream()
+                .map(ProdutosServicos::getProdutoServico)
+                .collect(Collectors.toList());
+        dto.setNomesProdutosServicos(nomesProdutosServicos);
+
         if (empresa.getSocio() != null) {
             List<SocioDTO> listaSociosDTO = empresa.getSocio().stream()
                     .map(s -> {
                         SocioDTO socioDto = new SocioDTO();
-                        socioDto.setNome_socio(s.getNome_socio());
-                        socioDto.setCpfcnpj_socio(s.getCpfcnpj_socio());
+                        socioDto.setNome_socio(s.getNomeSocio());
+                        socioDto.setCpfcnpj_socio(s.getCpfcnpjSocio());
                         return socioDto;
                     })
                     .collect(Collectors.toList());
@@ -235,7 +242,6 @@ public class RelacionamentoService {
     }
 
     public List<EmpresaRespostaDTO> listarFiltrando(Long usuarioId, String filtro, String valor) {
-
         Usuario usuario = usuarioRepository.findById(usuarioId).get();
 
         List<Empresa> empresas = new ArrayList<>();
@@ -253,6 +259,10 @@ public class RelacionamentoService {
                 empresas = empresaRepository.listarPorConta(valor, usuario);
                 break;
 
+            case "Todos":
+                empresas = empresaRepository.findAllByUsuario(usuario);
+                break;
+
             default:
                 throw new IllegalArgumentException("Selecione um filtro válido");
         }
@@ -261,14 +271,14 @@ public class RelacionamentoService {
         EmpresaRespostaDTO dto = new EmpresaRespostaDTO();
 
         for (Empresa empresa : empresas) {
-            dto.setId(empresa.getId_empresa());
-            dto.setNomeEmpresa(empresa.getNome_empresa());
-            dto.setCnpj(empresa.getCnpj_empresa());
+            dto.setId(empresa.getIdEmpresa());
+            dto.setNomeEmpresa(empresa.getNomeEmpresa());
+            dto.setCnpj(empresa.getCnpjEmpresa());
             dto.setConta(empresa.getConta());
             dto.setEmail(empresa.getEmail());
 
             if (empresa.getUsuario() != null) {
-                dto.setNomeUsuarioResponsavel(empresa.getUsuario().getNome_usuario());
+                dto.setNomeUsuarioResponsavel(empresa.getUsuario().getNomeUsuario());
             }
 
             if (empresa.getRatingCredito() != null) {
@@ -280,12 +290,19 @@ public class RelacionamentoService {
                     .collect(Collectors.toList());
             dto.setNomesInvestimentos(nomesInvestimentos);
 
+            dto.setTemChequeEspecial(empresa.getCrot());
+
+            List<String> nomesProdutosServicos = empresa.getProdutosServicos().stream()
+                    .map(ProdutosServicos::getProdutoServico)
+                    .collect(Collectors.toList());
+            dto.setNomesProdutosServicos(nomesProdutosServicos);
+
             if (empresa.getSocio() != null) {
                 List<SocioDTO> listaSociosDTO = empresa.getSocio().stream()
                         .map(s -> {
                             SocioDTO socioDto = new SocioDTO();
-                            socioDto.setNome_socio(s.getNome_socio());
-                            socioDto.setCpfcnpj_socio(s.getCpfcnpj_socio());
+                            socioDto.setNome_socio(s.getNomeSocio());
+                            socioDto.setCpfcnpj_socio(s.getCpfcnpjSocio());
                             return socioDto;
                         })
                         .collect(Collectors.toList());

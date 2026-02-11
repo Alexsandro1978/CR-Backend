@@ -1,5 +1,6 @@
 package com.alexsandro.cr.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -13,9 +14,11 @@ import java.util.Set;
 public class ProdutosServicos {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private long id_produtos_servicos;
+    @Column(name = "id_produtos_servicos")
+    private Long idProdutosServicos;
 
-    private String produto_servico;
+    @Column(name = "produto_servico")
+    private String produtoServico;
 
     @ManyToMany(mappedBy = "produtosServicos")
     private Set<Empresa> empresa;
@@ -23,19 +26,19 @@ public class ProdutosServicos {
     public ProdutosServicos() {
     }
 
-    public ProdutosServicos(String produto_servico) {
-        this.produto_servico = produto_servico;
+    public ProdutosServicos(String produtoServico) {
+        this.produtoServico = produtoServico;
     }
 
-    public long getId_produtos_servicos() {
-        return id_produtos_servicos;
+    public Long getIdProdutosServicos() {
+        return idProdutosServicos;
     }
 
-    public String getProduto_servico() {
-        return produto_servico;
+    public String getProdutoServico() {
+        return produtoServico;
     }
 
-    public void setProduto_servico(String produto_servico) {
-        this.produto_servico = produto_servico;
+    public void setProdutoServico(String produtoServico) {
+        this.produtoServico = produtoServico;
     }
 }
