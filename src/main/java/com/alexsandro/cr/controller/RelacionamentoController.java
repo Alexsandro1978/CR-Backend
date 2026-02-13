@@ -2,7 +2,6 @@ package com.alexsandro.cr.controller;
 
 import java.util.List;
 
-import org.springframework.data.repository.query.Param;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -14,7 +13,6 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.alexsandro.cr.DTO.requisicao.cadastroDTO;
-import com.alexsandro.cr.DTO.requisicao.pesquisaDTO;
 import com.alexsandro.cr.DTO.resposta.EmpresaRespostaDTO;
 import com.alexsandro.cr.service.RelacionamentoService;
 
