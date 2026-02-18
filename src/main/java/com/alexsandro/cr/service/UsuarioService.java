@@ -25,13 +25,11 @@ public class UsuarioService {
     public UsuarioRespostaDTO autenticar(LoginDTO loginDTO) {
         Usuario usuario = usuarioRepository.findByNomeUsuario(loginDTO.getUsuario());
 
-        String senhaCriptografada = passwordEncoder.encode(loginDTO.getSenha());
-
         if (usuario == null) {
             throw new RuntimeException("Usuário não encontrado");
         }
 
-        if (!usuario.getSenhaUsuario().equals(senhaCriptografada)) {
+        if (!passwordEncoder.matches(loginDTO.getSenha(), usuario.getSenhaUsuario())) {
             throw new RuntimeException("Senha inválida");
         }
 

@@ -6,6 +6,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -43,6 +44,11 @@ public class UsuarioController {
     @GetMapping
     public ResponseEntity<List<UsuarioRespostaDTO>> buscarUsuarios() {
         return ResponseEntity.ok(usuarioService.listarTodos());
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<UsuarioRespostaDTO> editarUsuario(@PathVariable Long id, @RequestBody UsuarioDTO usuario) {
+        return ResponseEntity.ok(usuarioService.editar(id, usuario));
     }
 
 }

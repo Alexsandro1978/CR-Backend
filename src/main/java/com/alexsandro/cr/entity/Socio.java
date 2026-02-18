@@ -57,4 +57,12 @@ public class Socio {
     public void setCpfcnpjSocio(String cpfcnpjSocio) {
         this.cpfcnpjSocio = cpfcnpjSocio;
     }
+
+    public Set<Empresa> getEmpresa() {
+        return empresa;
+    }
+
+    public void setEmpresa(Set<Empresa> empresa) {
+        this.empresa = empresa;
+    }
 }

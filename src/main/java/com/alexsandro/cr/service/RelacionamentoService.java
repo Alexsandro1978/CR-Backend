@@ -13,9 +13,13 @@ import com.alexsandro.cr.repository.EmpresaRepository;
 import com.alexsandro.cr.repository.InvestimentoRepository;
 import com.alexsandro.cr.repository.ProdutosServicosRepository;
 import com.alexsandro.cr.repository.RatingCreditoRepository;
+import com.alexsandro.cr.repository.SocioRepository;
 import com.alexsandro.cr.repository.UsuarioRepository;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
@@ -28,15 +32,17 @@ public class RelacionamentoService {
     private RatingCreditoRepository ratingCreditoRepository;
     private ProdutosServicosRepository produtoServicosRepository;
     private InvestimentoRepository investimentoRepository;
+    private SocioRepository socioRepository;
 
     public RelacionamentoService(EmpresaRepository empresaRepository, UsuarioRepository usuarioRepository,
             RatingCreditoRepository ratingCreditoRepository, ProdutosServicosRepository produtoServicosRepository,
-            InvestimentoRepository investimentoRepository) {
+            InvestimentoRepository investimentoRepository, SocioRepository socioRepository) {
         this.empresaRepository = empresaRepository;
         this.usuarioRepository = usuarioRepository;
         this.ratingCreditoRepository = ratingCreditoRepository;
         this.produtoServicosRepository = produtoServicosRepository;
         this.investimentoRepository = investimentoRepository;
+        this.socioRepository = socioRepository;
     }
 
     public EmpresaRespostaDTO cadastrarRelacionamento(cadastroDTO cadastroDTO) {
@@ -132,12 +138,18 @@ public class RelacionamentoService {
         empresaExistente.setEmail(cadastroDTO.getEmail());
         empresaExistente.setCrot(cadastroDTO.isTemChequeEspecial() ? "SIM" : "NÃO");
 
-        Usuario usuario = usuarioRepository.findById(cadastroDTO.getUsuario()).get();
-        empresaExistente.setUsuario(usuario);
-
         empresaExistente.getSocio().clear();
-        empresaExistente.getSocio().add(new Socio(cadastroDTO.getSocio1(), cadastroDTO.getCnpj1()));
-        empresaExistente.getSocio().add(new Socio(cadastroDTO.getSocio2(), cadastroDTO.getCnpj2()));
+
+        Socio s1 = socioRepository.findByCpfcnpjSocio(cadastroDTO.getCnpj1())
+                .orElse(new Socio(cadastroDTO.getSocio1(), cadastroDTO.getCnpj1()));
+        s1.setNomeSocio(cadastroDTO.getSocio1());
+
+        Socio s2 = socioRepository.findByCpfcnpjSocio(cadastroDTO.getCnpj2())
+                .orElse(new Socio(cadastroDTO.getSocio2(), cadastroDTO.getCnpj2()));
+        s2.setNomeSocio(cadastroDTO.getSocio2());
+
+        empresaExistente.getSocio().add(s1);
+        empresaExistente.getSocio().add(s2);
 
         List<Investimento> listaInvestimento = investimentoRepository.findAll();
         empresaExistente.getInvestimento().clear();
@@ -276,6 +288,7 @@ public class RelacionamentoService {
             dto.setCnpj(empresa.getCnpjEmpresa());
             dto.setConta(empresa.getConta());
             dto.setEmail(empresa.getEmail());
+            dto.setTelefone(empresa.getTelefone());
 
             if (empresa.getUsuario() != null) {
                 dto.setNomeUsuarioResponsavel(empresa.getUsuario().getNomeUsuario());
